@@ -1,0 +1,23 @@
+# Rules are local, not global.
+# The real rules live in each file's XML doc <remarks>.
+# Read the file before editing.
+
+[*.cs]
+rule = Preserve existing <remarks> blocks in full
+rule = New public types and methods require XML doc with
+       Contract / Business Rules, Dependencies, Do Not
+
+[Services/**/*.cs]
+rule = Read the file header — it defines what this service owns
+rule = No direct DB calls. Use the repository pattern.
+rule = No HTTP concerns (no HttpContext, status codes)
+
+[Data/**/*.cs]
+rule = No business logic. Validation belongs in /Services/.
+
+[Controllers/**/*.cs]
+rule = Handlers delegate immediately to a service. No logic here.
+
+# Cursor rules should NOT contain:
+# - Business rules (those live in XML doc per-method)
+# - Dependency lists (those live in each file's <remarks>)
